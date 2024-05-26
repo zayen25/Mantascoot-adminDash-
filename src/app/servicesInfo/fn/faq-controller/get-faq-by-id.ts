@@ -1,0 +1,31 @@
+/* tslint:disable */
+/* eslint-disable */
+import { HttpClient, HttpContext, HttpResponse } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { filter, map } from 'rxjs/operators';
+import { StrictHttpResponse } from '../../strict-http-response';
+import { RequestBuilder } from '../../request-builder';
+
+import { FaqDto } from '../../models/faq-dto';
+
+export interface GetFaqById$Params {
+  faqID: number;
+}
+
+export function getFaqById(http: HttpClient, rootUrl: string, params: GetFaqById$Params, context?: HttpContext): Observable<StrictHttpResponse<FaqDto>> {
+  const rb = new RequestBuilder(rootUrl, getFaqById.PATH, 'get');
+  if (params) {
+    rb.path('faqID', params.faqID, {});
+  }
+
+  return http.request(
+    rb.build({ responseType: 'json', accept: '*/*', context })
+  ).pipe(
+    filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+    map((r: HttpResponse<any>) => {
+      return r as StrictHttpResponse<FaqDto>;
+    })
+  );
+}
+
+getFaqById.PATH = '/api/faqs/{faqID}';

@@ -1,0 +1,46 @@
+<div class="vz_main_container">
+  <div class="vz_main_content">
+    <div class="col">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card_title">Modifier Technicien</h4>
+          <div class="alert alert-danger mt-2" role="alert" *ngIf="errorMsg.length">
+            <p class="p-0 m-0" *ngFor="let msg of errorMsg">{{msg}}</p>
+          </div>
+          <form class="needs-validation" novalidate="" #managerForm="ngForm">
+            <div class="form-row">
+              <div class="col-md-12 mb-3" [ngClass]="{'has-error': managerForm.submitted && !infoRequest.firstName}">
+                <label for="firstname">Nom</label>
+                <input [(ngModel)]="infoRequest.firstName" name="firstname" type="text" class="form-control" id="firstname" placeholder="" value="" required>
+                <div *ngIf="managerForm.submitted && !infoRequest.firstName" class="text-danger">
+                  Le nom est requis.
+                </div>
+              </div>
+              <div class="col-md-12 mb-3" [ngClass]="{'has-error': managerForm.submitted && !infoRequest.lastName}">
+                <label for="lastname">Prénom</label>
+                <input [(ngModel)]="infoRequest.lastName" name="lastname" type="text" class="form-control" id="lastname" placeholder="" value="" required>
+                <div *ngIf="managerForm.submitted && !infoRequest.lastName" class="text-danger">
+                  Le prénom est requis.
+                </div>
+              </div>
+              <div class="col-md-12 mb-3" [ngClass]="{'has-error': managerForm.submitted && !infoRequest.email}">
+                <label for="validationCustom01">Email</label>
+                <input [(ngModel)]="infoRequest.email" name="email" type="text" class="form-control" id="validationCustom01" placeholder="" value="" required>
+                <div *ngIf="managerForm.submitted && !infoRequest.email" class="text-danger">
+                  Le numéro de téléphone est requis.
+                </div>
+              </div>
+            </div>
+
+            <div class="container text-center">
+              <div class="d-flex justify-content-center">
+                <button (click)="saveManager()" class="btn btn-primary mx-2" type="submit">Enregistrer</button>
+                <a class="btn btn-primary mx-2" routerLink="/manager">Annuler</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

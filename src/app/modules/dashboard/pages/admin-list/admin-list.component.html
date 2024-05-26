@@ -1,0 +1,42 @@
+<div class="vz_main_container">
+  <div class="vz_main_content">
+    <div class="row">
+      <!-- data table -->
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card_title">Liste des administrateurs</h4>
+            <div class="table-responsive">
+              <table class="text-center space">
+                <thead class="bg-light text-capitalize">
+                <tr>
+                  <th>ID</th>
+                  <th>Nom</th>
+                  <th>Prénom</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let admin of adminResponse">
+                  <td>{{ admin.appUserId }}</td>
+                  <td>Zayen</td>
+                  <td>Bachar</td>
+                  <td>Bachar-zayen@gmail.com</td>
+                  <td>{{ admin.phoneNumber }}</td>
+                  <td>
+                    <i class="ti-pencil mr-1 btn btn-success"></i>
+                    <i class="ti-trash btn btn-danger"></i>
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- data table -->
+    </div>
+  </div>
+</div>

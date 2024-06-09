@@ -1,0 +1,39 @@
+<div class="vz_main_container">
+  <div class="vz_main_content">
+    <div class="col">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card_title">Ajouter FAQ</h4>
+          <div class="alert alert-danger mt-2" role="alert" *ngIf="errorMsg.length">
+            <p class="p-0 m-0" *ngFor="let msg of errorMsg">{{msg}}</p>
+          </div>
+          <form class="needs-validation" novalidate="" #faqForm="ngForm">
+            <div class="form-row">
+              <div class="col-md-12 mb-3" [ngClass]="{'has-error': faqForm.submitted && !faqRequest.question}">
+                <label for="question">Question</label>
+                <input [(ngModel)]="faqRequest.question" name="question" type="text" class="form-control" id="question" placeholder="" value="" required>
+                <div *ngIf="faqForm.submitted && !faqRequest.question" class="text-danger">
+                  Le question est requis.
+                </div>
+              </div>
+              <div class="col-md-12 mb-3" [ngClass]="{'has-error': faqForm.submitted && !faqRequest.answer}">
+                <label for="answer">Réponse</label>
+                <input [(ngModel)]="faqRequest.answer" name="answer" type="text" class="form-control" id="answer" placeholder="" value="" required>
+                <div *ngIf="faqForm.submitted && !faqRequest.answer" class="text-danger">
+                  Le question est requis.
+                </div>
+              </div>
+            </div>
+
+            <div class="container text-center">
+              <div class="d-flex justify-content-center">
+                <button (click)="savefaq()"  class="btn btn-primary mx-2" type="submit">Enregistrer</button>
+                <a class="btn btn-primary mx-2" routerLink="/faq">Annuler</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

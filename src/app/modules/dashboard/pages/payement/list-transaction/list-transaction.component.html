@@ -1,0 +1,35 @@
+<div class="vz_main_container">
+  <div class="vz_main_content">
+    <div class="row">
+      <!-- data table -->
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card_title">Liste des transctions</h4>
+            <div class="table-responsive">
+              <table class="text-center space">
+                <thead class="bg-light text-capitalize">
+                <tr>
+                  <th>ID</th>
+                  <th>amount</th>
+                  <th>e_transaction_type</th>
+                  <th>Information Id</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let transaction of transactionResponse">
+                  <td>{{ transaction.transactionId }}</td>
+                  <td>{{ transaction.amount }}</td>
+                  <td>{{ transaction.etransactionType }}</td>
+                  <td>{{ transaction.wallet?.informationId }}</td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- data table -->
+    </div>
+  </div>
+</div>

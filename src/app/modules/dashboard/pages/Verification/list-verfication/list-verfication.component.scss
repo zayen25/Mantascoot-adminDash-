@@ -1,0 +1,11 @@
+.button-container {
+  display: flex;
+  gap: 10px; /* Adjust the gap between buttons as needed */
+  justify-content: start; /* Align items to the start */
+  align-items: center; /* Align items to the center vertically */
+}
+
+.status-cell {
+  padding: 10px; /* Ajustez la valeur du padding selon vos besoins */
+  border-radius: 10px;
+}

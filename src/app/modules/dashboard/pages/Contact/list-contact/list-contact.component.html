@@ -1,0 +1,37 @@
+<div class="vz_main_container">
+  <div class="vz_main_content">
+    <div class="row">
+      <!-- data table -->
+      <div class="col">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card_title">Liste des Contacts</h4>
+            <div class="table-responsive">
+              <table class="text-center space">
+                <thead class="bg-light text-capitalize">
+                <tr>
+                  <th>ID</th>
+                  <th>identifiant_information</th>
+                  <th>sujet</th>
+                  <th>message</th>
+                  <th>horodatage</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let contact of contactResponse">
+                  <td>{{ contact.contactId }}</td>
+                  <td>{{ contact.informationId }}</td>
+                  <td>{{ contact.subject }}</td>
+                  <td>{{ contact.message }}</td>
+                  <td>{{ contact.timestamp }}</td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- data table -->
+    </div>
+  </div>
+</div>

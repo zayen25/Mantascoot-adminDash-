@@ -11,3 +11,4 @@ export { Information } from './models/information';
 export { InformationDto } from './models/information-dto';
 export { InformationUpdateDto } from './models/information-update-dto';
 export { SuccessDto } from './models/success-dto';
+export { VerificationDto } from './models/verification-dto';

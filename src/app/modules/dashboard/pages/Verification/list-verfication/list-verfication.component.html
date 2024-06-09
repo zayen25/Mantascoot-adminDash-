@@ -1,0 +1,59 @@
+<div class="vz_main_container">
+  <div class="vz_main_content">
+    <div class="row">
+      <!-- data table -->
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <div class="container text-center">
+              <h4 class="card_title">Liste des verifications</h4>
+              <div class="table-responsive">
+                <table class="text-center space">
+                  <thead class="bg-light text-capitalize">
+                  <tr>
+                    <th>ID</th>
+                    <th>URL de l'image du document</th>
+                    <th>Type de document</th>
+                    <th>ID d'information</th>
+                    <th>Message de rejet</th>
+                    <th>Statut</th>
+                    <th>Date de création</th>
+                    <th>Action</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr *ngFor="let verification of verificationResponse">
+                    <td>{{ verification.verificationId }}</td>
+                    <td><a href="{{ verification.documentImageUrl }}"
+                           target="_blank">{{ verification.documentImageUrl }}</a></td>
+                    <td>{{ verification.documentType }}</td>
+                    <td>{{ verification.informationId }}</td>
+                    <td>{{ verification.rejectionMessage }}</td>
+                    <td>
+                      <div class="status-cell" [ngClass]="{
+                        'badge badge-warning': verification.status === 'PENDING',
+                        'badge badge-success': verification.status === 'APPROVED',
+                        'badge badge-danger': verification.status === 'REJECTED'
+                      }">{{ verification.status }}
+                      </div>
+                    </td>
+                    <td>{{ verification.creationDate | date:'yyyy-MM-dd' }} {{ verification.creationDate | date:'HH:mm' }}</td>
+                    <td>
+                      <div class="button-container">
+                        <i (click)="approved(verification.verificationId)" class="ti-check mr-1 btn btn-success"></i>
+                        <i (click)="rejected(verification.verificationId)" class="ti-close btn btn-danger"></i>
+                        <i class="ti-info-alt mr-1 btn btn-primary"></i>
+                      </div>
+                    </td>
+                  </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- data table -->
+      </div>
+    </div>
+  </div>
+</div>

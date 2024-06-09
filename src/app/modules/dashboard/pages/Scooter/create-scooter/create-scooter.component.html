@@ -1,0 +1,32 @@
+<div class="vz_main_container">
+  <div class="vz_main_content">
+    <div class="col">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card_title">Ajouter Scooter</h4>
+          <div class="alert alert-danger mt-2" role="alert" *ngIf="errorMsg.length">
+            <p class="p-0 m-0" *ngFor="let msg of errorMsg">{{msg}}</p>
+          </div>
+          <form class="needs-validation" novalidate="" #scooterForm="ngForm">
+            <div class="form-row">
+              <div class="col-md-12 mb-3" [ngClass]="{'has-error': scooterForm.submitted && !scooterRequest.pricePerMinute}">
+                <label for="prixparminute">Prix par minute</label>
+                <input [(ngModel)]="scooterRequest.pricePerMinute" name="prixparminute" type="number" class="form-control" id="prixparminute" placeholder="" value="" required>
+                <div *ngIf="scooterForm.submitted && !scooterRequest.pricePerMinute" class="text-danger">
+                  Le prix est requis.
+                </div>
+              </div>
+            </div>
+
+            <div class="container text-center">
+              <div class="d-flex justify-content-center">
+                <button (click)="savescooter()"  class="btn btn-primary mx-2" type="submit">Enregistrer</button>
+                <a class="btn btn-primary mx-2" routerLink="/scooter">Annuler</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

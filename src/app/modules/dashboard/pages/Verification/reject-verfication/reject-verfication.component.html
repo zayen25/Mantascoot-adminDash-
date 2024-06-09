@@ -1,0 +1,32 @@
+<div class="vz_main_container">
+  <div class="vz_main_content">
+    <div class="col">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card_title">Recjeter Verification</h4>
+          <div class="alert alert-danger mt-2" role="alert" *ngIf="errorMsg.length">
+            <p class="p-0 m-0" *ngFor="let msg of errorMsg">{{msg}}</p>
+          </div>
+          <form class="needs-validation" novalidate="" #verificationForm="ngForm">
+            <div class="form-row">
+              <div class="col-md-12 mb-3" [ngClass]="{'has-error': verificationForm.submitted && !verificationRequest.rejectionMessage}">
+                <label for="message">Message</label>
+                <textarea [(ngModel)]="verificationRequest.rejectionMessage" class="form-control" name="message" id="message" ></textarea>
+                <div *ngIf="verificationForm.submitted && !verificationRequest.rejectionMessage" class="text-danger">
+                  Le champ est requis.
+                </div>
+              </div>
+            </div>
+
+            <div class="container text-center">
+              <div class="d-flex justify-content-center">
+                <button (click)="saverejection()"  class="btn btn-primary mx-2" type="submit">Envoyer</button>
+                <a class="btn btn-primary mx-2" routerLink="/verification">Annuler</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

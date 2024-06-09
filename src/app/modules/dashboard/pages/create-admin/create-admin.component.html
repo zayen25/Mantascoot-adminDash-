@@ -1,0 +1,53 @@
+<div class="vz_main_container">
+  <div class="vz_main_content">
+    <div class="col">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card_title">Ajouter Administrateur</h4>
+          <div class="alert alert-danger mt-2" role="alert" *ngIf="errorMsg.length">
+            <p class="p-0 m-0" *ngFor="let msg of errorMsg">{{msg}}</p>
+          </div>
+          <form class="needs-validation" novalidate="" #adminForm="ngForm">
+            <div class="form-row">
+              <div class="col-md-12 mb-3" [ngClass]="{'has-error': adminForm.submitted && !adminRequest.firstName}">
+                <label for="firstname">Nom</label>
+                <input [(ngModel)]="adminRequest.firstName" name="firstname" type="text" class="form-control" id="firstname" placeholder="" value="" required>
+                <div *ngIf="adminForm.submitted && !adminRequest.firstName" class="text-danger">
+                  Le nom est requis.
+                </div>
+              </div>
+              <div class="col-md-12 mb-3" [ngClass]="{'has-error': adminForm.submitted && !adminRequest.lastName}">
+                <label for="lastname">Prénom</label>
+                <input [(ngModel)]="adminRequest.lastName" name="lastname" type="text" class="form-control" id="lastname" placeholder="" value="" required>
+                <div *ngIf="adminForm.submitted && !adminRequest.lastName" class="text-danger">
+                  Le prénom est requis.
+                </div>
+              </div>
+              <div class="col-md-12 mb-3" [ngClass]="{'has-error': adminForm.submitted && !adminRequest.phoneNumber}">
+                <label for="validationCustom01">Numéro de Télèphone</label>
+                <input [(ngModel)]="adminRequest.phoneNumber" name="phoneNumber" type="text" class="form-control" id="validationCustom01" placeholder="" value="" required>
+                <div *ngIf="adminForm.submitted && !adminRequest.phoneNumber" class="text-danger">
+                  Le numéro de téléphone est requis.
+                </div>
+              </div>
+              <div class="col-md-12 mb-3" [ngClass]="{'has-error': adminForm.submitted && !adminRequest.password}">
+                <label for="validationCustom02">Mot de passe</label>
+                <input [(ngModel)]="adminRequest.password" name="password" type="password" class="form-control" id="validationCustom02" placeholder="" value="" required>
+                <div *ngIf="adminForm.submitted && !adminRequest.password" class="text-danger">
+                  Le mot de passe est requis.
+                </div>
+              </div>
+            </div>
+
+            <div class="container text-center">
+              <div class="d-flex justify-content-center">
+                <button (click)="saveAdmin()"  class="btn btn-primary mx-2" type="submit">Enregistrer</button>
+                <a class="btn btn-primary mx-2" routerLink="/manager">Annuler</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

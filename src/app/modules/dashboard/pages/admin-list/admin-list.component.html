@@ -5,7 +5,22 @@
       <div class="col-12">
         <div class="card">
           <div class="card-body">
-            <h4 class="card_title">Liste des administrateurs</h4>
+            <div class="container text-center">
+              <div class="row row-cols-3">
+                <h4 class="card_title">Liste des administrateurs</h4>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col">
+                  <nav class="nav nav-pills">
+                    <a class="nav-item nav-link active" routerLink="/create-admin"><i class="ti-plus btn-lg"></i></a>
+                  </nav>
+                </div>
+              </div>
             <div class="table-responsive">
               <table class="text-center space">
                 <thead class="bg-light text-capitalize">
@@ -21,12 +36,23 @@
                 <tbody>
                 <tr *ngFor="let admin of adminResponse">
                   <td>{{ admin.appUserId }}</td>
-                  <td>Zayen</td>
-                  <td>Bachar</td>
-                  <td>Bachar-zayen@gmail.com</td>
+                  <td>
+                      <span *ngIf="admin.appUserId !== undefined && informationResponse[admin.appUserId]">
+                        {{ informationResponse[admin.appUserId]?.firstName }}
+                      </span>
+                  </td>
+                  <td>
+                    <span *ngIf="admin.appUserId !== undefined && informationResponse[admin.appUserId]">
+                        {{ informationResponse[admin.appUserId]?.lastName }}
+                      </span></td>
+                  <td>
+                      <span *ngIf="admin.appUserId !== undefined && informationResponse[admin.appUserId]">
+                        {{ informationResponse[admin.appUserId]?.email }}
+                      </span>
+                  </td>
                   <td>{{ admin.phoneNumber }}</td>
                   <td>
-                    <i class="ti-pencil mr-1 btn btn-success"></i>
+                    <i *ngIf="admin.appUserId !== undefined && informationResponse[admin.appUserId]" (click)="onUpdateAdmin(informationResponse[admin.appUserId])" class="ti-pencil mr-1 btn btn-success"></i>
                     <i class="ti-trash btn btn-danger"></i>
                   </td>
                 </tr>
@@ -39,4 +65,5 @@
       <!-- data table -->
     </div>
   </div>
+</div>
 </div>

@@ -1,0 +1,41 @@
+<div class="vz_main_container">
+  <div class="vz_main_content">
+    <div class="row">
+      <!-- data table -->
+      <div class="col">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card_title">Liste des Circuits</h4>
+            <div class="table-responsive">
+              <table class="text-center space">
+                <thead class="bg-light text-capitalize">
+                <tr>
+                  <th>ID</th>
+                  <th>identifiant d'information</th>
+                  <th>terminé</th>
+                  <th>durée maximale</th>
+                  <th>heure de début</th>
+                  <th>durée totale</th>
+                  <th>identifiant de scooteur</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let ride of rideResponse">
+                  <td>{{ ride.rideId }}</td>
+                  <td>{{ ride.informationId }}</td>
+                  <td>{{ ride.isFinished }}</td>
+                  <td>{{ ride.maxDuration }}</td>
+                  <td>{{ ride.startTime }}</td>
+                  <td>{{ ride.totalDuration }}</td>
+                  <td>{{ ride.scooterId }}</td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- data table -->
+    </div>
+  </div>
+</div>

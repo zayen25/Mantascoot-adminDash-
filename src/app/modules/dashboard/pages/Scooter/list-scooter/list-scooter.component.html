@@ -1,0 +1,70 @@
+<div class="vz_main_container">
+  <div class="vz_main_content">
+    <div class="row">
+      <!-- data table -->
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <div class="container text-center">
+              <div class="row row-cols-3">
+                <h4 class="card_title">Liste des Scooters</h4>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col">
+                  <nav class="nav nav-pills">
+                    <a class="nav-item nav-link active" routerLink="/create-scooter"><i class="ti-plus btn-lg"></i></a>
+                  </nav>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="text-center space">
+                  <thead class="bg-light text-capitalize">
+                  <tr>
+                    <th>ID</th>
+                    <th>niveau de charge</th>
+                    <th>état de la scooteur</th>
+                    <th>dans la zone</th>
+                    <th>verrouillé</th>
+                    <th>latitude</th>
+                    <th>longitude</th>
+                    <th>vitesse maximale</th>
+                    <th>prix par minute</th>
+                    <th>code QR</th>
+                    <th>vitesse</th>
+                    <th>Action</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr *ngFor="let scooter of scooterResponse">
+                    <td>{{ scooter.scooterId }}</td>
+                    <td>{{ scooter.chargeLevel }}</td>
+                    <td>{{ scooter.escooterStatus }}</td>
+                    <td>{{ scooter.inZone }}</td>
+                    <td>{{ scooter.isLocked }}</td>
+                    <td>{{ scooter.latitude }}</td>
+                    <td>{{ scooter.longitude }}</td>
+                    <td>{{ scooter.maxSpeed }}</td>
+                    <td>{{ scooter.pricePerMinute }}</td>
+                    <td>{{ scooter.qrCode }}</td>
+                    <td>{{ scooter.speed }}</td>
+                    <td>
+                      <i (click)="updateScooter(scooter.scooterId)" class="ti-pencil mr-1 btn btn-success"></i>
+                      <i (click)="deleteScooter(scooter.scooterId)"class="ti-trash btn btn-danger"></i>
+                    </td>
+                  </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- data table -->
+      </div>
+    </div>
+  </div>
+</div>

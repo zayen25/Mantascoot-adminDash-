@@ -251,6 +251,155 @@
         ]
       }
     },
+    "/api/verifications/reject/{verificationId}": {
+      "post": {
+        "tags": [
+          "verification-controller"
+        ],
+        "operationId": "rejectVerification",
+        "parameters": [
+          {
+            "name": "verificationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/verifications/create/{verificationDocumentType}/{informationId}": {
+      "post": {
+        "tags": [
+          "verification-controller"
+        ],
+        "operationId": "createVerification",
+        "parameters": [
+          {
+            "name": "verificationDocumentType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CIN",
+                "PASSPORT",
+                "DRIVING_LICENSE"
+              ]
+            }
+          },
+          {
+            "name": "informationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "documentImage"
+                ],
+                "type": "object",
+                "properties": {
+                  "documentImage": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/verifications/accept/{verificationId}": {
+      "post": {
+        "tags": [
+          "verification-controller"
+        ],
+        "operationId": "acceptVerification",
+        "parameters": [
+          {
+            "name": "verificationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/information/create/{userID}/{firstName}/{lastName}": {
       "post": {
         "tags": [
@@ -416,6 +565,137 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/SuccessDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/verifications/{verificationId}": {
+      "get": {
+        "tags": [
+          "verification-controller"
+        ],
+        "operationId": "getVerificationById",
+        "parameters": [
+          {
+            "name": "verificationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/verifications/pending": {
+      "get": {
+        "tags": [
+          "verification-controller"
+        ],
+        "operationId": "getAllPendingVerifications",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VerificationDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/verifications/information/{informationId}": {
+      "get": {
+        "tags": [
+          "verification-controller"
+        ],
+        "operationId": "getVerificationByInformationId",
+        "parameters": [
+          {
+            "name": "informationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VerificationDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/verifications/all": {
+      "get": {
+        "tags": [
+          "verification-controller"
+        ],
+        "operationId": "getAllVerifications",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VerificationDto"
+                  }
                 }
               }
             }
@@ -810,6 +1090,42 @@
         ]
       }
     },
+    "/api/verifications/delete/{verificationId}": {
+      "delete": {
+        "tags": [
+          "verification-controller"
+        ],
+        "operationId": "deleteVerification",
+        "parameters": [
+          {
+            "name": "verificationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/information/deleteByAppUserId/{appUserId}": {
       "delete": {
         "tags": [
@@ -1087,6 +1403,45 @@
           },
           "postalCode": {
             "type": "string"
+          }
+        }
+      },
+      "VerificationDto": {
+        "type": "object",
+        "properties": {
+          "verificationId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "informationId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "APPROVED",
+              "REJECTED"
+            ]
+          },
+          "documentType": {
+            "type": "string",
+            "enum": [
+              "CIN",
+              "PASSPORT",
+              "DRIVING_LICENSE"
+            ]
+          },
+          "documentImageUrl": {
+            "type": "string"
+          },
+          "rejectionMessage": {
+            "type": "string"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },

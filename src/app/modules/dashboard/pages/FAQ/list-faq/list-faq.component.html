@@ -1,0 +1,73 @@
+<div class="vz_main_container">
+  <div class="vz_main_content">
+    <div class="row">
+      <!-- data table -->
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <div class="container text-center">
+              <div class="row row-cols-3">
+                <h4 class="card_title">Liste des FAQ'S</h4>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col"></div>
+                <div class="col">
+                  <nav class="nav nav-pills">
+                    <a class="nav-item nav-link active" routerLink="/create-faq"><i class="ti-plus btn-lg"></i></a>
+                  </nav>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-12 col-md-6">
+                  <div class="dataTables_length" id="dataTable_length">
+                    <label>Show <select name="dataTable_length" aria-controls="dataTable" class="custom-select custom-select-sm form-control form-control-sm">
+                      <option value="10">10</option>
+                      <option value="25">25</option>
+                      <option value="50">50</option>
+                      <option value="100">100</option>
+                    </select> entries</label></div>
+                </div>
+                <div class="col-sm-12 col-md-6">
+                  <div id="dataTable_filter" class="dataTables_filter">
+                    <label>Search:<input type="search" class="form-control form-control-sm" placeholder="" aria-controls="dataTable"></label>
+                  </div>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="text-center space">
+                  <thead class="bg-light text-capitalize">
+                  <tr>
+                    <th>ID</th>
+                    <th>Question</th>
+                    <th>Réponse</th>
+                    <th>creation_date</th>
+                    <th>Action</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr *ngFor="let faq of faqResponse">
+                    <td>{{ faq.faqId }}</td>
+                    <td>{{ faq.question }}</td>
+                    <td>{{ faq.answer }}</td>
+                    <td>{{ faq.creationDate }}</td>
+                    <td>
+                      <i (click)="updatefaq(faq.faqId)" class="ti-pencil mr-1 btn btn-success"></i>
+                      <i (click)="deletefaq(faq.faqId)" class="ti-trash btn btn-danger"></i>
+                    </td>
+                  </tr>
+                  </tbody>
+                </table>
+                <div class="row"><div class="col-sm-12 col-md-5"><div class="dataTables_info" id="dataTable_info" role="status" aria-live="polite">Showing 1 to 11 of 11 entries</div></div><div class="col-sm-12 col-md-7"><div class="dataTables_paginate paging_simple_numbers" id="dataTable_paginate"><ul class="pagination"><li class="paginate_button page-item previous disabled" id="dataTable_previous"><a href="#" aria-controls="dataTable" data-dt-idx="0" tabindex="0" class="page-link">Previous</a></li><li class="paginate_button page-item active"><a href="#" aria-controls="dataTable" data-dt-idx="1" tabindex="0" class="page-link">1</a></li><li class="paginate_button page-item next disabled" id="dataTable_next"><a href="#" aria-controls="dataTable" data-dt-idx="2" tabindex="0" class="page-link">Next</a></li></ul></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- data table -->
+      </div>
+    </div>
+  </div>
+</div>

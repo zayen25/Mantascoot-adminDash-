@@ -36,7 +36,7 @@ export class LoginComponent {
         //console.log(res)
         this.tokenService.token = res.access_token as string;
         this.isLoading = false;
-        this.router.navigate(['']);
+        this.router.navigate(['accueil']);
       },
       error: (err) => {
         this.isLoading = false;

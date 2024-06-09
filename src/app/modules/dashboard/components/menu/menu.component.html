@@ -16,10 +16,13 @@
               <i class="feather ft-briefcase"></i><span>Scooters</span></a>
             </li>
             <li><a class="nav-link text-center" href="javascript:void(0);" data-nav="apps">
-              <i class="feather ft-zap"></i><span>Informations</span></a>
+              <i class="feather ft-zap"></i><span>Contact</span></a>
             </li>
             <li><a class="nav-link text-center" href="javascript:void(0);" data-nav="forms">
               <i class="feather ft-clipboard"></i><span>Portefeuilles</span></a>
+            </li>
+            <li><a class="nav-link text-center" href="javascript:void(0);" data-nav="faq">
+              <i class="feather ft-clipboard"></i><span>FAQ</span></a>
             </li>
           </ul>
           <div class="sidebar_content">
@@ -29,7 +32,7 @@
                   <label>Tableau de bord</label>
                 </li>
                 <li class="nav-item active">
-                  <a routerLink="" class="nav-link">Accueil</a>
+                  <a routerLink="accueil" class="nav-link">Accueil</a>
                 </li>
               </ul>
             </div>
@@ -39,9 +42,9 @@
                   <label>Utilisateurs</label>
                 </li>
                 <li class="nav-item"><a class="nav-link" routerLink="client"><span>Liste des clients</span></a></li>
-                <li class="nav-item"><a class="nav-link" routerLink="manager"><span>Liste des techniciens</span></a>
-                </li>
+                <li class="nav-item"><a class="nav-link" routerLink="manager"><span>Liste des techniciens</span></a></li>
                 <li class="nav-item"><a class="nav-link" routerLink="admin"><span>Liste des admins</span></a></li>
+                <li class="nav-item"><a class="nav-link" routerLink="list-verification"><span>Liste des verifications</span></a></li>
               </ul>
             </div>
             <div class="vz_sidebar_link advance_kit">
@@ -50,20 +53,15 @@
                   <label>Scooters</label>
                 </li>
                 <li class="nav-item"><a class="nav-link" routerLink="scooter"><span>Liste des scooters</span></a></li>
-                <li class="nav-item"><a class="nav-link" routerLink="ride"><span>Liste des circuits</span></a></li>
+                <li class="nav-item"><a class="nav-link" routerLink="circuit"><span>Liste des circuits</span></a></li>
                 <li class="nav-item"><a class="nav-link" routerLink="zone"><span>Liste des zones</span></a></li>
-                <li class="nav-item"><a class="nav-link" routerLink="zonenode"><span>Liste des nœuds de zone</span></a>
-                </li>
               </ul>
             </div>
             <div class="vz_sidebar_link apps">
               <ul class="nav vz_inner_nav">
                 <li class="nav-item menu_title">
-                  <label>Informations</label>
+                  <label>Contacts</label>
                 </li>
-                <li class="nav-item"><a class="nav-link"
-                                        routerLink="information"><span>Liste des informations</span></a></li>
-                <li class="nav-item"><a class="nav-link" routerLink="adress"><span>Liste des adresses</span></a></li>
                 <li class="nav-item"><a class="nav-link" routerLink="contact" aria-expanded="true"><span>Liste des Contacts</span></a>
                 </li>
               </ul>
@@ -73,7 +71,16 @@
                 <li class="nav-item menu_title">
                   <label>Portefeuilles</label>
                 </li>
-                <li class="nav-item"><a class="nav-link" href="form-basic.html"><span>Historique des transactions</span></a>
+                <li class="nav-item"><a class="nav-link" routerLink="list-transaction"><span>Historique des transactions</span></a>
+                </li>
+              </ul>
+            </div>
+            <div class="vz_sidebar_link faq">
+              <ul class="nav vz_inner_nav">
+                <li class="nav-item menu_title">
+                  <label>FAQ</label>
+                </li>
+                <li class="nav-item"><a class="nav-link" routerLink="list-faq"><span>FAQ</span></a>
                 </li>
               </ul>
             </div>

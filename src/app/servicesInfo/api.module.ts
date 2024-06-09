@@ -7,6 +7,7 @@ import { ApiConfiguration, ApiConfigurationParams } from './api-configuration';
 import { InformationControllerService } from './services/information-controller.service';
 import { FaqControllerService } from './services/faq-controller.service';
 import { AddressControllerService } from './services/address-controller.service';
+import { VerificationControllerService } from './services/verification-controller.service';
 import { ContactControllerService } from './services/contact-controller.service';
 
 /**
@@ -20,6 +21,7 @@ import { ContactControllerService } from './services/contact-controller.service'
     InformationControllerService,
     FaqControllerService,
     AddressControllerService,
+    VerificationControllerService,
     ContactControllerService,
     ApiConfiguration
   ],

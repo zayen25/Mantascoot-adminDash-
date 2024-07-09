@@ -10,7 +10,7 @@
   },
   "servers": [
     {
-      "url": "http://localhost:8080",
+      "url": "http://51.91.103.120:8080",
       "description": "Server URL in Development environment"
     }
   ],

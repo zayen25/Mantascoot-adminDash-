@@ -24,4 +24,5 @@ COPY --from=build /app/dist/mantascoot-ui /usr/share/nginx/html
 EXPOSE 80
 
 # docker build -t mantaadmin/mantaadmin:1.0.0 -f ./Dockerfile .
+# docker run -d -p 4200:80 mantaadmin/mantaadmin:1.0.0
 # docker compose -f docker-compose-admin.yml up -d

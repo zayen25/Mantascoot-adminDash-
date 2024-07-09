@@ -2,8 +2,8 @@ version: '3.8'
 
 services:
   app:
-    image: mantaadmin/mantaadmin:1.0.0
-    container_name: mantaadmin
+    image: raiesabdallah/mantascoot-frontend:main
+    container_name: mantascoot-frontend
     ports:
       - "4200:80"
 

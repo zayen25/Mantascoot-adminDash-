@@ -1,9 +1,10 @@
-import {Component, OnInit} from '@angular/core';
-import {Router} from "@angular/router";
-import {VerificationDto} from "../../../../../servicesInfo/models/verification-dto";
-import {VerificationControllerService} from "../../../../../servicesInfo/services/verification-controller.service";
-import {SuccessDto} from "../../../../../services/models/success-dto";
-import {AcceptVerification$Params} from "../../../../../servicesInfo/fn/verification-controller/accept-verification";
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { VerificationDto } from '../../../../../servicesInfo/models/verification-dto';
+import { VerificationControllerService } from '../../../../../servicesInfo/services/verification-controller.service';
+import { SuccessDto } from '../../../../../services/models/success-dto';
+import { AcceptVerification$Params } from '../../../../../servicesInfo/fn/verification-controller/accept-verification';
+import * as bootstrap from 'bootstrap';
 
 @Component({
   selector: 'app-list-verfication',
@@ -12,12 +13,12 @@ import {AcceptVerification$Params} from "../../../../../servicesInfo/fn/verifica
 })
 export class ListVerficationComponent implements OnInit {
   verificationResponse: Array<VerificationDto> = [];
+  currentImageUrl: string | null = null;
+
   constructor(
     private verificationService: VerificationControllerService,
-    private router: Router,
-    //private tokenService: TokenService
-  ) {
-  }
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
     this.findAllverification();
@@ -25,7 +26,7 @@ export class ListVerficationComponent implements OnInit {
 
   private findAllverification() {
     this.verificationService.getAllVerifications().subscribe({
-      next:(verifications)=>{
+      next: (verifications) => {
         this.verificationResponse = verifications;
       },
       error: (err) => {
@@ -33,7 +34,6 @@ export class ListVerficationComponent implements OnInit {
       }
     });
   }
-
 
   approved(verificationId: number | undefined) {
     if (verificationId === undefined) {
@@ -59,6 +59,23 @@ export class ListVerficationComponent implements OnInit {
   }
 
   rejected(verificationId: number | undefined) {
-    this.router.navigate(['reject-verification', verificationId])
+    this.router.navigate(['reject-verification', verificationId]);
+  }
+
+  openModal(imageUrl: string | undefined): void {
+    if (imageUrl) {
+      this.currentImageUrl = imageUrl;
+      const modalElement = document.getElementById('imageModal');
+      if (modalElement) {
+        const modal = new bootstrap.Modal(modalElement, {
+          keyboard: false
+        });
+        modal.show();
+      } else {
+        console.error('Modal element not found');
+      }
+    } else {
+      console.error('Image URL is undefined');
+    }
   }
 }

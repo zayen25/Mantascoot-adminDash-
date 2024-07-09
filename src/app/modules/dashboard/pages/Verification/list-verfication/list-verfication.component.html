@@ -24,17 +24,18 @@
                   <tbody>
                   <tr *ngFor="let verification of verificationResponse">
                     <td>{{ verification.verificationId }}</td>
-                    <td><a href="{{ verification.documentImageUrl }}"
-                           target="_blank">{{ verification.documentImageUrl }}</a></td>
+                    <td>
+                      <a href="javascript:void(0)" (click)="openModal(verification.documentImageUrl)">Cliquez ici pour voir le document</a>
+                    </td>
                     <td>{{ verification.documentType }}</td>
                     <td>{{ verification.informationId }}</td>
                     <td>{{ verification.rejectionMessage }}</td>
                     <td>
                       <div class="status-cell" [ngClass]="{
-                        'badge badge-warning': verification.status === 'PENDING',
-                        'badge badge-success': verification.status === 'APPROVED',
-                        'badge badge-danger': verification.status === 'REJECTED'
-                      }">{{ verification.status }}
+                          'badge badge-warning': verification.status === 'PENDING',
+                          'badge badge-success': verification.status === 'APPROVED',
+                          'badge badge-danger': verification.status === 'REJECTED'
+                        }">{{ verification.status }}
                       </div>
                     </td>
                     <td>{{ verification.creationDate | date:'yyyy-MM-dd' }} {{ verification.creationDate | date:'HH:mm' }}</td>
@@ -53,6 +54,21 @@
           </div>
         </div>
         <!-- data table -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="imageModalLabel">Document Image</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img [src]="currentImageUrl" class="img-fluid" alt="Document Image" style="max-width: 100%; max-height: 400px;">
       </div>
     </div>
   </div>
